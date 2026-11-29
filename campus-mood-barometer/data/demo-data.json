@@ -1,0 +1,19 @@
+{
+  "label": "合成演示数据",
+  "records": [
+    { "date": "2026-11-22", "topic": "食堂秋日上新", "category": "校园生活", "sentiment": "positive", "posts": 12, "comments": 47, "votes": 31 },
+    { "date": "2026-11-22", "topic": "图书馆座位", "category": "学习空间", "sentiment": "neutral", "posts": 9, "comments": 38, "votes": 22 },
+    { "date": "2026-11-23", "topic": "校园巴士班次", "category": "出行服务", "sentiment": "neutral", "posts": 11, "comments": 52, "votes": 44 },
+    { "date": "2026-11-23", "topic": "期末复习搭子", "category": "学习生活", "sentiment": "positive", "posts": 18, "comments": 63, "votes": 39 },
+    { "date": "2026-11-24", "topic": "宿舍报修进度", "category": "校园服务", "sentiment": "negative", "posts": 8, "comments": 61, "votes": 19 },
+    { "date": "2026-11-24", "topic": "食堂秋日上新", "category": "校园生活", "sentiment": "positive", "posts": 15, "comments": 54, "votes": 42 },
+    { "date": "2026-11-25", "topic": "图书馆座位", "category": "学习空间", "sentiment": "negative", "posts": 13, "comments": 72, "votes": 58 },
+    { "date": "2026-11-25", "topic": "社团市集报名", "category": "社团活动", "sentiment": "positive", "posts": 17, "comments": 45, "votes": 36 },
+    { "date": "2026-11-26", "topic": "期末复习搭子", "category": "学习生活", "sentiment": "neutral", "posts": 21, "comments": 77, "votes": 63 },
+    { "date": "2026-11-26", "topic": "校园巴士班次", "category": "出行服务", "sentiment": "negative", "posts": 12, "comments": 66, "votes": 37 },
+    { "date": "2026-11-27", "topic": "社团市集报名", "category": "社团活动", "sentiment": "positive", "posts": 24, "comments": 81, "votes": 72 },
+    { "date": "2026-11-27", "topic": "食堂秋日上新", "category": "校园生活", "sentiment": "positive", "posts": 20, "comments": 93, "votes": 68 },
+    { "date": "2026-11-28", "topic": "图书馆座位", "category": "学习空间", "sentiment": "neutral", "posts": 16, "comments": 74, "votes": 51 },
+    { "date": "2026-11-28", "topic": "宿舍报修进度", "category": "校园服务", "sentiment": "negative", "posts": 7, "comments": 42, "votes": 17 }
+  ]
+}

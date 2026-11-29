@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f3">
+    <meta name="description" content="基于合成聚合数据演示的校园情绪晴雨表与热点看板。">
+    <title>校园情绪晴雨表 · 社区观察站</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="校园情绪晴雨表首页">
+          <span class="brand-mark" aria-hidden="true">☼</span>
+          <span>校园观察站<span class="brand-divider">/</span><strong>情绪晴雨表</strong></span>
+        </a>
+        <nav class="top-nav" aria-label="页面导航">
+          <a href="#overview">总览</a>
+          <a href="#mood">情绪趋势</a>
+          <a href="#topics">热点雷达</a>
+          <a href="#reading">趣味解读</a>
+        </nav>
+        <span class="demo-pill"><span aria-hidden="true"></span>演示模式</span>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> CAMPUS COMMUNITY · WEEKLY PULSE</p>
+            <h1 id="page-title">听见校园，<span>此刻的心情。</span></h1>
+            <p class="hero-description">把社区里的讨论、互动和话题变化，变成一张轻松易读的校园情绪天气图。</p>
+            <div class="hero-meta">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="data-status" role="status" aria-live="polite">正在载入本地演示数据…</span>
+              <span class="meta-separator">·</span>
+              <span id="date-range-label">最近 7 天</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <input id="file-input" class="visually-hidden" type="file" accept=".csv,.json,text/csv,application/json">
+            <label class="import-button" for="file-input">
+              <span aria-hidden="true">↑</span> 导入 CSV / JSON
+            </label>
+            <a class="sample-link" href="./data/demo-data.csv" download>下载示例 CSV <span aria-hidden="true">↗</span></a>
+            <p class="privacy-note">只在此浏览器本地处理，不会上传文件</p>
+          </div>
+        </section>
+
+        <section class="demo-notice" aria-label="演示数据说明">
+          <span class="notice-icon" aria-hidden="true">i</span>
+          <p><strong>合成演示数据</strong> · 本看板不连接真实校园平台、API、爬虫或 AI 模型。仅展示匿名群体汇总趋势，不生成个人画像或风险判断。</p>
+          <a href="./README.md">了解数据边界 <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section id="overview" class="overview-section" aria-labelledby="overview-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE BIG PICTURE</p>
+              <h2 id="overview-title">校园情绪总览</h2>
+            </div>
+            <label class="range-control">观察区间
+              <select id="range-select" aria-label="选择观察区间">
+                <option value="7">最近 7 天</option>
+                <option value="14">最近 14 天</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="stat-grid">
+            <article class="stat-card mood-stat">
+              <div class="stat-top"><span>社区心情指数</span><span class="stat-symbol sun-symbol" aria-hidden="true">☀</span></div>
+              <div class="stat-value"><strong id="mood-score">—</strong><span>/ 100</span></div>
+              <div class="stat-caption"><span id="mood-label" class="mood-chip">计算中</span><span>群体情绪参考</span></div>
+              <div class="stat-decoration sun-glow" aria-hidden="true"></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>社区互动总量</span><span class="stat-symbol" aria-hidden="true">↗</span></div>
+              <div class="stat-value"><strong id="total-interactions">—</strong><span>次</span></div>
+              <div class="stat-caption"><span>帖子 · 评论 · 投票</span><span id="record-count">— 条聚合记录</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>讨论中的话题</span><span class="stat-symbol topic-symbol" aria-hidden="true">✳</span></div>
+              <div class="stat-value"><strong id="topic-count">—</strong><span>个</span></div>
+              <div class="stat-caption"><span>不同主题的汇总讨论</span><span>非个人兴趣画像</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>当前热议话题</span><span class="stat-symbol fire-symbol" aria-hidden="true">⌁</span></div>
+              <div class="featured-topic"><strong id="top-topic">载入中</strong><span id="top-topic-volume">— 次互动</span></div>
+              <div class="stat-caption"><span>按聚合互动量排序</span><span>演示数据</span></div>
+            </article>
+          </div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section id="mood" class="panel trend-panel" aria-labelledby="trend-title">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">MOOD WEATHER</p>
+                <h2 id="trend-title">情绪天气趋势</h2>
+                <p class="panel-subtitle">正向讨论占比变化 · 按日汇总</p>
+              </div>
+              <div class="chart-legend"><span class="legend-dot"></span>心情指数</div>
+            </div>
+            <div id="trend-chart" class="trend-chart" role="img" aria-label="每日社区心情指数趋势图"></div>
+            <p class="chart-footnote">指数仅用于演示群体趋势，不代表任何个体的情绪状态。</p>
+          </section>
+
+          <section class="panel emotion-panel" aria-labelledby="emotion-title">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">COMMUNITY MOOD</p>
+                <h2 id="emotion-title">讨论情绪构成</h2>
+                <p class="panel-subtitle">基于演示分类的互动权重</p>
+              </div>
+              <span class="mini-icon" aria-hidden="true">◌</span>
+            </div>
+            <div id="emotion-breakdown" class="emotion-breakdown"></div>
+            <div class="emotion-legend">
+              <span><i class="legend-positive"></i>积极</span>
+              <span><i class="legend-neutral"></i>中性</span>
+              <span><i class="legend-negative"></i>消极</span>
+            </div>
+          </section>
+        </div>
+
+        <section id="topics" class="panel topics-panel" aria-labelledby="topics-title">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">CAMPUS HOTSPOTS</p>
+              <h2 id="topics-title">校园热点雷达</h2>
+              <p class="panel-subtitle">看看大家最近在聊什么 · 按互动量排序</p>
+            </div>
+            <span class="radar-mark" aria-hidden="true">◎</span>
+          </div>
+          <div id="topic-list" class="topic-list"></div>
+          <p class="chart-footnote">热点为主题级聚合示例，不展示帖子原文、用户身份或个人兴趣标签。</p>
+        </section>
+
+        <section id="reading" class="reading-grid" aria-label="社区趣味解读与趋势提醒">
+          <article class="reading-card fortune-card">
+            <div class="reading-topline"><span class="reading-icon" aria-hidden="true">✦</span><span>本周社区签语</span><span class="template-tag">模板生成</span></div>
+            <h2 id="report-title">正在整理校园天气…</h2>
+            <p id="report-copy" class="reading-copy">签语根据当前演示数据的群体汇总规则生成，仅供趣味阅读，不构成心理判断。</p>
+            <div class="report-footer"><span>今日宜：<strong id="report-advice">慢慢来</strong></span><span>赛博天气 · 仅供娱乐</span></div>
+          </article>
+          <article class="reading-card pulse-card">
+            <div class="reading-topline"><span class="pulse-icon" aria-hidden="true">⌁</span><span>群体趋势提示</span><span class="review-tag">需人工复核</span></div>
+            <h2 id="alert-title">趋势观察中</h2>
+            <p id="alert-copy" class="reading-copy">此处只提示汇总趋势，不定位个人，也不作诊断或风险评估。</p>
+            <div class="threshold-note"><span class="threshold-dot" aria-hidden="true"></span>演示提醒阈值：消极讨论权重占比超过 35%</div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="footer-brand" href="#top">校园观察站 <span>·</span> 情绪晴雨表</a>
+        <p>一个仅供体验的前端演示 · 不连接真实数据源或 AI 服务</p>
+        <a href="./ENVIRONMENT.md">运行与配置说明</a>
+      </footer>
+    </div>
+  </body>
+</html>
